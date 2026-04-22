@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>頻出用語集 フラッシュカード</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --surface2: #f0f0f2;
+    --border: rgba(0,0,0,0.08);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #aeaeb2;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-soft: rgba(0,113,227,0.1);
+    --success: #30d158;
+    --success-soft: rgba(48,209,88,0.12);
+    --danger: #ff453a;
+    --card-front-bg: #ffffff;
+    --card-back-bg: #1d1d1f;
+    --card-back-text: #f5f5f7;
+    --shadow-card: 0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-btn: 0 2px 8px rgba(0,0,0,0.08);
+    --radius-card: 24px;
+    --radius-btn: 12px;
+    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface2: #2c2c2e;
+      --border: rgba(255,255,255,0.08);
+      --text-primary: #f5f5f7;
+      --text-secondary: #aeaeb2;
+      --text-tertiary: #6e6e73;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+      --accent-soft: rgba(10,132,255,0.15);
+      --success: #30d158;
+      --success-soft: rgba(48,209,88,0.15);
+      --card-front-bg: #1c1c1e;
+      --card-back-bg: #0071e3;
+      --card-back-text: #ffffff;
+      --shadow-card: 0 20px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
+      --shadow-btn: 0 2px 8px rgba(0,0,0,0.3);
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+    transition: background 0.3s var(--transition), color 0.3s var(--transition);
+  }
+
+  /* ── Header ── */
+  header {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .logo {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s var(--transition);
+    box-shadow: var(--shadow-btn);
+  }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .icon-btn:active { transform: scale(0.93); }
+
+  /* ── Progress ── */
+  .progress-area {
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 24px;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-counter {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .progress-counter strong {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mastered-badge {
+    font-size: 12px;
+    color: var(--success);
+    font-weight: 500;
+    background: var(--success-soft);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s var(--transition);
+  }
+
+  /* ── Category Tag ── */
+  .category-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  /* ── Card Scene ── */
+  .card-scene {
+    width: 100%;
+    max-width: 640px;
+    perspective: 1200px;
+    margin-bottom: 32px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+
+  .card-inner.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: var(--shadow-card);
+    min-height: 300px;
+    user-select: none;
+  }
+
+  .card-face.front {
+    background: var(--card-front-bg);
+    border: 1px solid var(--border);
+  }
+
+  .card-face.back {
+    background: var(--card-back-bg);
+    transform: rotateY(180deg);
+  }
+
+  /* Front face content */
+  .card-hint {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-hint svg { width: 14px; height: 14px; }
+
+  .card-definition {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--text-primary);
+    text-align: center;
+    max-width: 500px;
+  }
+
+  /* Back face content */
+  .card-term {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--card-back-text);
+    text-align: center;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .card-term-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    font-weight: 400;
+  }
+  @media (prefers-color-scheme: dark) {
+    .card-term-sub { color: rgba(255,255,255,0.65); }
+  }
+
+  /* ── Tap indicator ── */
+  .tap-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.04em;
+  }
+  .card-face.back .tap-indicator { color: rgba(255,255,255,0.3); }
+
+  /* ── Controls ── */
+  .controls {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn {
+    flex: 1;
+    height: 52px;
+    border-radius: var(--radius-btn);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: var(--shadow-btn);
+  }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-prev {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    flex: 0 0 52px;
+    font-size: 20px;
+  }
+  .btn-prev:hover { background: var(--surface2); }
+
+  .btn-next {
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+  }
+  .btn-next:hover { background: var(--accent-hover); }
+
+  .btn-mastered {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1.5px solid rgba(48,209,88,0.25);
+    flex: 0 0 auto;
+    padding: 0 18px;
+    flex: none;
+    font-size: 13px;
+  }
+  .btn-mastered:hover { background: rgba(48,209,88,0.2); }
+  .btn-mastered.is-mastered {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  /* ── Second row controls ── */
+  .controls-row2 {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .btn-secondary {
+    flex: 1;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-secondary:hover { color: var(--text-primary); background: var(--surface2); }
+  .btn-secondary:active { transform: scale(0.96); }
+  .btn-secondary.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  /* ── Stats Grid ── */
+  .stats-grid {
+    width: 100%;
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .stat-value.green { color: var(--success); }
+  .stat-value.blue { color: var(--accent); }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-primary);
+    color: var(--bg);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s var(--transition);
+    white-space: nowrap;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── Keyboard hint ── */
+  .keyboard-hint {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+  .kbd {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    color: var(--text-secondary);
+    margin: 0 2px;
+  }
+
+  /* ── Empty state ── */
+  .empty-state {
+    width: 100%;
+    max-width: 640px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .empty-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+
+  /* ── Swipe support ── */
+  .card-scene { touch-action: pan-y; }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card-scene { animation: fadeInUp 0.4s var(--transition) both; }
+
+  @media (max-width: 480px) {
+    .card-term { font-size: 32px; }
+    .card-definition { font-size: 15px; }
+    .card-face { padding: 40px 28px; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .stat-value { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>頻出用語集</span> 2025.03</div>
+  <div class="header-actions">
+    <button class="icon-btn" id="shuffleBtn" title="シャッフル">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 3 21 3 21 8"/><polyline points="4 20 21 3"/>
+        <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="resetBtn" title="リセット">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.86"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="progress-area">
+  <div class="progress-labels">
+    <div class="progress-counter"><strong id="currentNum">1</strong> <span>/ <span id="totalNum">81</span> 枚</span></div>
+    <div class="mastered-badge" id="masteredBadge">覚えた: 0 枚</div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width:1.23%"></div>
+  </div>
+</div>
+
+<div id="categoryTag" class="category-tag">検索エンジン関連</div>
+
+<div class="card-scene" id="cardScene">
+  <div class="card-inner" id="cardInner">
+    <div class="card-face front" id="cardFront">
+      <div class="card-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        意味
+      </div>
+      <div class="card-definition" id="cardDefinition">—</div>
+      <div class="tap-indicator">タップで用語を見る ↩</div>
+    </div>
+    <div class="card-face back" id="cardBack">
+      <div class="card-term" id="cardTerm">—</div>
+      <div class="card-term-sub" id="cardTermSub"></div>
+      <div class="tap-indicator">タップで意味に戻る ↩</div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn btn-prev" id="prevBtn" title="前へ">←</button>
+  <button class="btn btn-mastered" id="masteredBtn">✓ 覚えた</button>
+  <button class="btn btn-next" id="nextBtn">次へ →</button>
+</div>
+
+<div class="controls-row2">
+  <button class="btn-secondary" id="filterBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    未習得のみ
+  </button>
+  <button class="btn-secondary" id="shuffleBtn2">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><polyline points="4 20 21 3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+    シャッフル
+  </button>
+  <button class="btn-secondary" id="categoryBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    カテゴリ
+  </button>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">全カード</div>
+    <div class="stat-value" id="statTotal">81</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">覚えた</div>
+    <div class="stat-value green" id="statMastered">0</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">残り</div>
+    <div class="stat-value blue" id="statRemaining">81</div>
+  </div>
+</div>
+
+<div class="keyboard-hint">
+  <kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 移動 &nbsp; <kbd class="kbd">Space</kbd> 反転 &nbsp; <kbd class="kbd">M</kbd> 覚えた
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ALL_CARDS = [
+  // ── 検索エンジン関連 ──
+  { term: "Imp", definition: "インプレッション数。広告やページがユーザーの画面に表示された回数。", category: "検索エンジン関連" },
+  { term: "CPA", definition: "1コンバージョン獲得にかかる費用。計算式: 広告費 ÷ コンバージョン数。", category: "検索エンジン関連" },
+  { term: "CPC", definition: "クリック単価。計算式: 広告費 ÷ クリック数。", category: "検索エンジン関連" },
+  { term: "CTR", definition: "クリック率。計算式: クリック数 ÷ 表示回数 × 100。", category: "検索エンジン関連" },
+  { term: "CVR", definition: "コンバージョン率。計算式: 応募数 ÷ クリック数 × 100。", category: "検索エンジン関連" },
+  { term: "AS", definition: "応募開始数。", category: "検索エンジン関連" },
+  { term: "ASR", definition: "応募開始率。計算式: 応募開始数 ÷ クリック数 × 100。", category: "検索エンジン関連" },
+  { term: "CPM", definition: "1000回広告表示にかかる費用。インプレッション単価。", category: "検索エンジン関連" },
+  { term: "GA", definition: "Google Analytics（グーグルアナリティクス）。", category: "検索エンジン関連" },
+  { term: "CSV", definition: "データをカンマ区切りで保存するファイル形式。Excelで開けるが書式情報（フォント・色・罫線など）は含まれない。", category: "検索エンジン関連" },
+  { term: "RPM", definition: "株式会社ゼクウが運営するATS（ジョブオレと連携済み）。", category: "検索エンジン関連" },
+  { term: "AP", definition: "アルバイト・パート。", category: "検索エンジン関連" },
+  { term: "CP", definition: "キャンペーン。特定ルールに基づいた求人群。", category: "検索エンジン関連" },
+  { term: "クローリング", definition: "検索エンジンやシステムがWeb上の情報を自動で取得し、データベースに登録すること。これを行うプログラムをクローラーと呼ぶ。", category: "検索エンジン関連" },
+  { term: "オーガニック", definition: "無料枠。", category: "検索エンジン関連" },
+  { term: "採用エージェント", definition: "人材紹介会社。", category: "検索エンジン関連" },
+  { term: "スポンサー求人", definition: "有料で掲載中の求人。", category: "検索エンジン関連" },
+  { term: "非スポンサー求人", definition: "現在掲載されていない求人（以前は掲載されていた）。", category: "検索エンジン関連" },
+  { term: "検索クエリ", definition: "ユーザーが検索エンジンに入力するキーワードやフレーズ。", category: "検索エンジン関連" },
+  { term: "applyURL", definition: "スタンバイにおいて、企業の応募ページに直接遷移する機能（通常は求人サイトを経由）。", category: "検索エンジン関連" },
+  { term: "feed", definition: "データ、またはfeed運用を省略してフィードと呼ぶこともある（多義なので注意）。", category: "検索エンジン関連" },
+  { term: "クエリ", definition: "検索エンジンにおける検索キーワード。あるいはデータベースに対する命令文。", category: "検索エンジン関連" },
+  { term: "求人媒体", definition: "企業と求職者をつなぐ媒体。検索エンジンや求人メディアの総称として呼ばれることもあり、括りとしてかなり大きい。", category: "検索エンジン関連" },
+  { term: "求人検索エンジン", definition: "求人業界のGoogle的存在。例：Indeed、スタンバイ、求人ボックス。", category: "検索エンジン関連" },
+  { term: "求人メディア", definition: "様々な企業の求人情報を掲載するサイト。例：マイナビ、バイトル。", category: "検索エンジン関連" },
+  { term: "アグリゲーションサイト", definition: "Web上に散在するさまざまな情報を特定のテーマに基づいて収集・整理し、1つのプラットフォーム上で提供するWebサイト（クローリングしているサイト）。求人業界ではIndeedやスタンバイが該当。", category: "検索エンジン関連" },
+
+  // ── ビジネス用語 ──
+  { term: "KGI", definition: "企業の定量的な最終目標。売上高・成約数・利益率など。", category: "ビジネス用語" },
+  { term: "KPI", definition: "目標達成までのプロセスを数値化し、達成度を測る指標。", category: "ビジネス用語" },
+  { term: "NDA", definition: "秘密保持契約（Non-Disclosure Agreement）。", category: "ビジネス用語" },
+  { term: "ROAS", definition: "費用対効果。", category: "ビジネス用語" },
+  { term: "ROI", definition: "費用対利益。", category: "ビジネス用語" },
+  { term: "SEO", definition: "検索エンジン最適化（Search Engine Optimization）。Googleなどの検索結果で上位に表示されるように、Webページを最適化する施策のこと。", category: "ビジネス用語" },
+  { term: "アウトライン", definition: "大枠、概要、あらすじ。", category: "ビジネス用語" },
+  { term: "アロケーション", definition: "予算の配分。", category: "ビジネス用語" },
+  { term: "オーディエンス", definition: "広告やコンテンツのターゲットとなる視聴者・ユーザー層。", category: "ビジネス用語" },
+  { term: "キャップ", definition: "上限。", category: "ビジネス用語" },
+  { term: "クロージング", definition: "営業プロセスの最終段階で、顧客との契約を結ぶこと。クロージング力とは、交渉を成功させ、契約締結に導く能力を指す。", category: "ビジネス用語" },
+  { term: "グロス", definition: "総額（最終的に顧客が支払う金額）。", category: "ビジネス用語" },
+  { term: "ネット", definition: "純額（総額から手数料を引いた金額）。", category: "ビジネス用語" },
+  { term: "サマリー", definition: "概要。", category: "ビジネス用語" },
+  { term: "シーズナリティ", definition: "季節変動。", category: "ビジネス用語" },
+  { term: "ジャストアイデア", definition: "思い付きのアイデア。", category: "ビジネス用語" },
+  { term: "シュリンク", definition: "縮小。", category: "ビジネス用語" },
+  { term: "スクリーニング", definition: "絞り込み・選別。", category: "ビジネス用語" },
+  { term: "スクレイピング", definition: "Webサイトから特定のデータを自動で抽出すること。", category: "ビジネス用語" },
+  { term: "セグメント", definition: "区分。", category: "ビジネス用語" },
+  { term: "ダイナミック広告", definition: "ユーザーに最適化された広告を自動生成・配信する仕組み。", category: "ビジネス用語" },
+  { term: "ディレクトリ", definition: "フォルダとほぼ同義。", category: "ビジネス用語" },
+  { term: "ドアノック商材", definition: "最初に顧客に紹介する商品（フック商材）。", category: "ビジネス用語" },
+  { term: "トラフィック", definition: "Webサイトや広告が受けるアクセス数やデータ通信量。マーケティングでは訪問者数やセッション数を指すことが多い。", category: "ビジネス用語" },
+  { term: "バイネーム", definition: "名指し（個人名の指定）。", category: "ビジネス用語" },
+  { term: "ファジー", definition: "曖昧。", category: "ビジネス用語" },
+  { term: "リード", definition: "見込み顧客。", category: "ビジネス用語" },
+  { term: "リプレイス", definition: "既存のものを新しいものに置き換えること。", category: "ビジネス用語" },
+  { term: "レコメンド機能", definition: "ユーザーの行動データを基に、最適なコンテンツを提案する機能。", category: "ビジネス用語" },
+  { term: "営業利益", definition: "本業で得た利益。計算式: 売上高 − 営業費用。", category: "ビジネス用語" },
+  { term: "経常利益", definition: "通常の事業活動で得た利益。計算式: 営業利益 + 財務収支。", category: "ビジネス用語" },
+  { term: "効果測定", definition: "投資と成果を比較し、施策の効果を評価すること。", category: "ビジネス用語" },
+  { term: "棚卸し", definition: "企業が保有する在庫や資産の数量や状態を確認すること。", category: "ビジネス用語" },
+  { term: "歩留まり", definition: "応募から採用に至るまでのフロー。", category: "ビジネス用語" },
+  { term: "母集団形成", definition: "求職者の関心を引き、応募に繋げるために、広告やブランディングを通じて多くの求職者を集めること。", category: "ビジネス用語" },
+  { term: "有効求人倍率", definition: "有効求人数 ÷ 有効求職者数。1以上なら求人が多く応募者不足の状態。※求人数はハローワークの求人数を参照。", category: "ビジネス用語" },
+  { term: "傾斜配分", definition: "リソースを均等ではなく、実績や現状などに応じた配分をすること。", category: "ビジネス用語" },
+  { term: "与件", definition: "問題解決の前提となる条件。", category: "ビジネス用語" },
+  { term: "反響営業", definition: "広告やWebサイトを通じて発生した問い合わせ・資料請求などの反応（反響）に対して行う営業活動。", category: "ビジネス用語" },
+  { term: "インサイドセールス", definition: "見込み顧客（リード）に対して、非対面で行う内勤営業。", category: "ビジネス用語" },
+  { term: "サジェスト", definition: "自動補完機能。例：「イオレ」で検索した場合、「イオレ株価」がサジェストとして候補に来る。", category: "ビジネス用語" },
+  { term: "お支払いサイト", definition: "商取引において、取引代金の締め日から実際の支払日までの期間。", category: "ビジネス用語" },
+  { term: "バッチ", definition: "データの一括修正・更新を行う機能。", category: "ビジネス用語" },
+  { term: "先祖返り", definition: "データ更新時に、誤って古い状態に戻ること。", category: "ビジネス用語" },
+  { term: "パーソナライズ", definition: "一人ひとりに合わせて最適な情報やサービスを提供すること。", category: "ビジネス用語" },
+  { term: "リーセンシー", definition: "ユーザーがある商品やサービス、情報に最後に接触した時点からの経過時間を示す指標。", category: "ビジネス用語" },
+
+  // ── その他 ──
+  { term: "エビデンス", definition: "証拠。申し込み内容を証拠として残すためのメールを「エビデンスメール」と呼ぶことがある。", category: "その他" },
+  { term: "XML", definition: "求人検索エンジンへ求人データを送る際のデータ送信方法の一つ。", category: "その他" },
+  { term: "API", definition: "システム間でデータをやり取りする仕組みの一つ。Indeedplus連携時にXML送信からAPI送信に変更。", category: "その他" },
+  { term: "カラム", definition: "列（データベースやExcelの列のこと）。", category: "その他" },
+  { term: "クエリの接続", definition: "Excelのデータ接続機能の一つ。外部データや別のシートの情報を統合し、元データを更新すると自動で反映される仕組み。", category: "その他" },
+  { term: "リファナン", definition: "ID（リファレンスナンバー）。", category: "その他" },
+  { term: "ナレッジ", definition: "知見。また、エアコースにある項目のこと。", category: "その他" },
+  { term: "CTA", definition: "ウェブサイトや広告において、「今すぐ登録」「詳細を確認」「購入する」といったユーザーのアクションを促すボタンやリンク。", category: "その他" },
+  { term: "Criteo", definition: "ユーザーの興味関心・行動履歴を基にパーソナライズ広告を配信できるのが特徴のサービス（クリテオ）。", category: "その他" },
+];
+
+// ── State ──
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let isFlipped = false;
+let masteredSet = new Set();
+let filterModeOn = false;
+let activeDeck = [...deck];
+
+// Category filter
+let selectedCategory = "all";
+const CATEGORIES = ["all", "検索エンジン関連", "ビジネス用語", "その他"];
+let catIndex = 0;
+
+function buildDeck() {
+  let base = ALL_CARDS.filter(c => {
+    if (selectedCategory !== "all" && c.category !== selectedCategory) return false;
+    if (filterModeOn && masteredSet.has(c.term)) return false;
+    return true;
+  });
+  return base;
+}
+
+function applyDeck(newDeck) {
+  activeDeck = newDeck;
+  currentIndex = 0;
+  isFlipped = false;
+  renderCard();
+}
+
+function renderCard() {
+  const inner = document.getElementById('cardInner');
+  inner.classList.remove('flipped');
+  isFlipped = false;
+
+  if (activeDeck.length === 0) {
+    showEmptyState();
+    return;
+  }
+
+  hideEmptyState();
+  const card = activeDeck[currentIndex];
+  document.getElementById('cardDefinition').textContent = card.definition;
+  document.getElementById('cardTerm').textContent = card.term;
+  document.getElementById('cardTermSub').textContent = card.category;
+  document.getElementById('categoryTag').textContent = card.category;
+
+  // Progress
+  const num = currentIndex + 1;
+  const total = activeDeck.length;
+  document.getElementById('currentNum').textContent = num;
+  document.getElementById('totalNum').textContent = total;
+  document.getElementById('progressFill').style.width = (num / total * 100) + '%';
+
+  // Mastered button state
+  const btn = document.getElementById('masteredBtn');
+  if (masteredSet.has(card.term)) {
+    btn.textContent = '✓ 覚えた ✓';
+    btn.classList.add('is-mastered');
+  } else {
+    btn.textContent = '✓ 覚えた';
+    btn.classList.remove('is-mastered');
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = ALL_CARDS.length;
+  document.getElementById('statMastered').textContent = masteredSet.size;
+  document.getElementById('statRemaining').textContent = ALL_CARDS.length - masteredSet.size;
+  document.getElementById('masteredBadge').textContent = '覚えた: ' + masteredSet.size + ' 枚';
+}
+
+let emptyShown = false;
+function showEmptyState() {
+  if (emptyShown) return;
+  emptyShown = true;
+  const scene = document.getElementById('cardScene');
+  scene.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">🎉</div>
+      <div class="empty-title">すべて覚えました！</div>
+      <div class="empty-sub">このデッキのカードはすべて習得済みです。</div>
+      <button class="btn btn-next" style="max-width:200px;margin:0 auto;" onclick="resetFilter()">リセットする</button>
+    </div>`;
+}
+function hideEmptyState() {
+  if (!emptyShown) return;
+  emptyShown = false;
+  const scene = document.getElementById('cardScene');
+  scene.innerHTML = `
+    <div class="card-inner" id="cardInner">
+      <div class="card-face front" id="cardFront">
+        <div class="card-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          意味
+        </div>
+        <div class="card-definition" id="cardDefinition">—</div>
+        <div class="tap-indicator">タップで用語を見る ↩</div>
+      </div>
+      <div class="card-face back" id="cardBack">
+        <div class="card-term" id="cardTerm">—</div>
+        <div class="card-term-sub" id="cardTermSub"></div>
+        <div class="tap-indicator">タップで意味に戻る ↩</div>
+      </div>
+    </div>`;
+  document.getElementById('cardScene').addEventListener('click', flipCard);
+  document.getElementById('cardScene').addEventListener('touchstart', handleTouchStart, { passive: true });
+  document.getElementById('cardScene').addEventListener('touchend', handleTouchEnd, { passive: true });
+}
+
+function flipCard() {
+  const inner = document.getElementById('cardInner');
+  if (!inner) return;
+  isFlipped = !isFlipped;
+  inner.classList.toggle('flipped', isFlipped);
+}
+
+function nextCard() {
+  if (activeDeck.length === 0) return;
+  isFlipped = false;
+  currentIndex = (currentIndex + 1) % activeDeck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (activeDeck.length === 0) return;
+  isFlipped = false;
+  currentIndex = (currentIndex - 1 + activeDeck.length) % activeDeck.length;
+  renderCard();
+}
+
+function toggleMastered() {
+  if (activeDeck.length === 0) return;
+  const card = activeDeck[currentIndex];
+  if (masteredSet.has(card.term)) {
+    masteredSet.delete(card.term);
+    showToast('"' + card.term + '" を未習得に戻しました');
+  } else {
+    masteredSet.add(card.term);
+    showToast('✓ "' + card.term + '" を覚えた！');
+    if (filterModeOn) {
+      activeDeck = buildDeck();
+      if (activeDeck.length === 0) { showEmptyState(); updateStats(); return; }
+      currentIndex = Math.min(currentIndex, activeDeck.length - 1);
+    }
+  }
+  renderCard();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function doShuffle() {
+  activeDeck = shuffle(buildDeck());
+  currentIndex = 0;
+  isFlipped = false;
+  renderCard();
+  showToast('🔀 シャッフルしました');
+}
+
+function toggleFilter() {
+  filterModeOn = !filterModeOn;
+  document.getElementById('filterBtn').classList.toggle('active', filterModeOn);
+  activeDeck = buildDeck();
+  currentIndex = 0;
+  renderCard();
+  showToast(filterModeOn ? '🎯 未習得のみ表示中' : '全カードを表示');
+}
+
+function cycleCategory() {
+  catIndex = (catIndex + 1) % CATEGORIES.length;
+  selectedCategory = CATEGORIES[catIndex];
+  const btn = document.getElementById('categoryBtn');
+  btn.classList.toggle('active', selectedCategory !== 'all');
+  activeDeck = buildDeck();
+  currentIndex = 0;
+  renderCard();
+  showToast(selectedCategory === 'all' ? '📚 全カテゴリ' : '📂 ' + selectedCategory);
+}
+
+function resetFilter() {
+  filterModeOn = false;
+  selectedCategory = "all";
+  catIndex = 0;
+  masteredSet.clear();
+  document.getElementById('filterBtn').classList.remove('active');
+  document.getElementById('categoryBtn').classList.remove('active');
+  activeDeck = buildDeck();
+  currentIndex = 0;
+  emptyShown = false;
+  hideEmptyState();
+  renderCard();
+  showToast('🔄 リセットしました');
+}
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Touch / swipe
+let touchStartX = 0;
+let touchStartY = 0;
+function handleTouchStart(e) {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}
+function handleTouchEnd(e) {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    if (dx < 0) nextCard(); else prevCard();
+  }
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'l') nextCard();
+  else if (e.key === 'ArrowLeft' || e.key === 'h') prevCard();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  else if (e.key === 'm' || e.key === 'M') toggleMastered();
+});
+
+// Bind events
+document.getElementById('cardScene').addEventListener('click', flipCard);
+document.getElementById('cardScene').addEventListener('touchstart', handleTouchStart, { passive: true });
+document.getElementById('cardScene').addEventListener('touchend', handleTouchEnd, { passive: true });
+document.getElementById('prevBtn').addEventListener('click', e => { e.stopPropagation(); prevCard(); });
+document.getElementById('nextBtn').addEventListener('click', e => { e.stopPropagation(); nextCard(); });
+document.getElementById('masteredBtn').addEventListener('click', e => { e.stopPropagation(); toggleMastered(); });
+document.getElementById('filterBtn').addEventListener('click', toggleFilter);
+document.getElementById('shuffleBtn').addEventListener('click', doShuffle);
+document.getElementById('shuffleBtn2').addEventListener('click', doShuffle);
+document.getElementById('categoryBtn').addEventListener('click', cycleCategory);
+document.getElementById('resetBtn').addEventListener('click', resetFilter);
+
+// Init
+renderCard();
+</script>
+</body>
+</html>
